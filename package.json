@@ -1,0 +1,57 @@
+{
+  "name": "my-video",
+  "version": "1.0.0",
+  "description": "My Remotion video",
+  "repository": {},
+  "license": "UNLICENSED",
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24"
+  },
+  "private": true,
+  "dependencies": {
+    "@remotion/cli": "4.0.550",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.550",
+    "mediabunny": "1.66.0",
+    "@mediabunny/aac-encoder": "1.66.0"
+  },
+  "devDependencies": {
+    "@remotion/eslint-config-flat": "4.0.550",
+    "@types/react": "19.3.0",
+    "@types/web": "0.0.166",
+    "eslint": "10.15.0",
+    "prettier": "3.8.1",
+    "typescript": "5.9.3",
+    "esbuild": "0.28.1"
+  },
+  "scripts": {
+    "prepare": "node scripts/setup.mjs",
+    "setup": "node scripts/setup.mjs",
+    "dev": "remotion studio",
+    "build": "remotion bundle",
+    "upgrade": "remotion upgrade",
+    "lint": "eslint src && tsc",
+    "generate:voice": "node scripts/sync-audio.mjs --use-default",
+    "generate:timeline": "node scripts/sync-audio.mjs --use-default",
+    "preview:reel": "remotion studio",
+    "render:reel": "node scripts/render-video.mjs --use-default",
+    "generate:reel": "node scripts/render-video.mjs --use-default",
+    "reel:new": "node scripts/create-video.mjs",
+    "reel:draft": "node scripts/render-video.mjs --draft",
+    "reel:sync": "node scripts/sync-audio.mjs",
+    "reel:render": "node scripts/render-video.mjs",
+    "reel:watch": "node scripts/watch-audio.mjs",
+    "reel:list": "node scripts/list-videos.mjs",
+    "test:reels": "node --test scripts/story.test.mjs && node scripts/test-workflow.mjs",
+    "web:build": "node web/build.mjs",
+    "web:dev": "node web/build.mjs --serve",
+    "web:test": "npm run web:build && node --test web/check.mjs"
+  },
+  "allowScripts": {
+    "esbuild": false
+  },
+  "overrides": {
+    "semver@7": "7.8.6"
+  }
+}
